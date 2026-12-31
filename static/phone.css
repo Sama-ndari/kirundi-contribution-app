@@ -1,0 +1,143 @@
+/* Phones: the answer buttons sit at the bottom, under the thumb. Loaded last. */
+@media (max-width: 720px) {
+  .top {
+    gap: 14px;
+    min-height: 66px;
+  }
+
+  .top .voice-mark {
+    width: 38px;
+  }
+
+  .top-nav {
+    gap: 16px;
+    margin-left: 0;
+  }
+
+  .wide-only,
+  .rank-chip,
+  .modes {
+    display: none;
+  }
+
+  .mode-select {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 48px 0 18px;
+    border: 2px solid var(--stage-line);
+    border-radius: 99px;
+    appearance: none;
+    background: var(--field)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a9a88' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")
+      right 16px center / 20px no-repeat;
+    font-weight: 600;
+  }
+
+  .stage {
+    min-height: calc(100svh - 66px);
+    padding: 8px var(--gutter) 22px;
+  }
+
+  .translate,
+  .pair,
+  .progress {
+    display: contents;
+  }
+
+  .pair h1,
+  .notice {
+    margin-top: 26px;
+  }
+
+  .source {
+    margin-top: 14px;
+    padding: 24px 22px 12px;
+    border-radius: 28px;
+  }
+
+  .answer {
+    padding-top: 18px;
+  }
+
+  .pair-fields {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin: 20px 0 8px;
+  }
+
+  .pair-fields textarea,
+  .field textarea {
+    min-height: 88px;
+  }
+
+  .phone-only {
+    display: inline-flex;
+  }
+
+  .progress-row {
+    order: 1;
+    min-height: 46px;
+    margin-top: auto;
+    padding-top: 20px;
+  }
+
+  .progress-row .button {
+    min-height: 46px;
+    padding: 0 22px;
+    font-size: 1.0625rem;
+  }
+
+  .progress-text strong {
+    font-size: 1.0625rem;
+  }
+
+  .wave {
+    order: 2;
+    flex: none;
+    height: clamp(56px, 11svh, 92px);
+    margin: 8px 0 16px;
+  }
+
+  .actions,
+  .translate .actions,
+  .answer:has(#answer-panel:not([hidden])) + .actions {
+    order: 3;
+    flex: none;
+    align-self: stretch;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+  }
+
+  .actions .button {
+    flex: 1;
+    min-height: 58px;
+    padding: 0 12px;
+  }
+
+  .actions .skip {
+    order: 2;
+    flex: 1 0 100%;
+    min-height: 46px;
+    border-color: transparent;
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  .pair .error {
+    flex: 1 0 100%;
+  }
+
+  .rank-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rank-steps li {
+    gap: 8px;
+  }
+
+  .rank-steps .voice-mark {
+    width: 34px;
+  }
+}

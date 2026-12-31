@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="static/icon.png" alt="Ijwi ry'Ikirundi AI" width="120" style="border-radius: 50%;">
+  <img src="static/icon.svg" alt="Ijwi ry'Ikirundi AI" width="120">
 </div>
 
 # Kirundi Contribution App
@@ -32,7 +32,12 @@ The public dataset on Hugging Face lists the Kirundi sentences that still need a
 | **Medium** | French → Kirundi |
 | **Hard** | Add an original KR + FR pair |
 
-Theme and language toggles · mobile-friendly · gamified ranks.
+The app opens straight on a sentence. Sentences come in batches of 20 and each one is a bar of the
+voice wave: filled when kept, hollow when skipped, red for the current one. Kept translations can be
+sent at any time. Each mode keeps its own work, so switching modes loses nothing, and the browser
+warns before the page closes with unsent work.
+
+The light theme is pale green with green blocks, the dark theme deep green. Six ranks light up the bars of the logo one by one. French and English, phone and desktop. `Ctrl`/`Cmd` + `Enter` keeps an answer, `Esc` skips the sentence.
 
 ### Run locally
 
@@ -41,14 +46,16 @@ python3 -m http.server 8000
 # http://localhost:8000
 ```
 
-The site has no build step at runtime. Only the Tailwind CSS is compiled, and the result
-(`static/tailwind.css`) is committed. After adding Tailwind classes to `index.html` or
-`static/js/`, rebuild it:
+There is no build step and nothing to install. A local run sends to the real sheet: do not submit
+test sentences.
+
+Tests of the logic (Node 20 or later, no dependency):
 
 ```bash
-npm install          # once
-npm run build:css
+npm test
 ```
+
+When a file in `static/` changes, raise the `?v=` number in `index.html` so that browsers load it.
 
 ### Structure
 
@@ -60,13 +67,17 @@ npm run build:css
 │   │   ├── messages.js     # Every UI text, FR + EN (data-i18n keys)
 │   │   ├── i18n.js         # Translation engine (data-i18n, data-i18n-placeholder, data-i18n-aria-label)
 │   │   ├── api.js          # Submissions: local outbox, confirmed delivery, automatic retry
-│   │   ├── easy.js / medium.js / hard.js   # The three modes
-│   │   └── …               # logger, storage, csv, dataset, ui, gamification, main
-│   ├── tailwind.css        # Built by `npm run build:css` (do not edit)
-│   └── *.css, motion.js    # Theme, dark mode, motion
+│   │   ├── sentences.js    # Which sentences to serve, in which order
+│   │   ├── session.js      # Work in progress of each mode (no DOM)
+│   │   ├── screen.js       # Draws the session: sentence, answer, voice wave
+│   │   ├── main.js         # Start-up, buttons, shortcuts
+│   │   └── …               # logger, storage, csv, dataset, gamification
+│   ├── base.css            # Colours, type, buttons, dialogs, dark mode
+│   ├── stage.css, about.css, phone.css
+│   └── icon.svg, favicon.ico, icon-180.png, share.webp
+├── tests/app.test.js       # Logic tests, `npm test`
 ├── french_prompts.txt      # Medium-mode prompts
-├── generate_prompts.py     # Offline: refill french_prompts.txt
-└── tailwind.config.js, package.json   # CSS build only
+└── generate_prompts.py     # Offline: refill french_prompts.txt
 ```
 
 ### Submission endpoint (Google Apps Script)
@@ -111,7 +122,7 @@ to answer, so the new app would send them again.
 ## Technical Details
 
 - **Frontend**: HTML5, CSS3, vanilla JavaScript
-- **Styling**: Tailwind CSS (compiled, `static/tailwind.css`) + custom CSS (Editorial Burundi theme)
+- **Styling**: plain CSS (`static/*.css`), fonts Unbounded and Figtree
 - **Data source**: Live `metadata.csv` from Hugging Face
 - **Storage**: Browser `localStorage` for progress, preferences and submissions waiting to be sent
 - **Deployment**: Static hosting (e.g. GitHub Pages / custom domain)

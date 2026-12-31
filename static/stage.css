@@ -1,0 +1,383 @@
+/* The stage: header, one big sentence, its answer, and the voice that fills up. */
+
+.top,
+.stage {
+  background: var(--stage);
+  color: var(--stage-ink);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  min-height: 84px;
+  padding: 0 var(--gutter);
+  /* Hides the hairline some zoom levels draw between the two blocks. */
+  box-shadow: 0 1px var(--stage);
+  font-weight: 600;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.top-nav {
+  display: flex;
+  gap: 28px;
+  flex: 1;
+  margin-left: 12px;
+}
+
+.top-nav a {
+  padding: 9px 0 7px;
+  color: var(--stage-soft);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+
+.top-nav a:hover {
+  color: var(--stage-ink);
+}
+
+.top-nav a[aria-current] {
+  color: var(--stage-ink);
+  border-color: var(--stage-edge);
+}
+
+.rank-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.rank-chip .voice-mark {
+  width: 32px;
+}
+
+.plain {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 32px;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - 84px);
+  padding: 36px var(--gutter) 40px;
+}
+
+.modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.modes button {
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 99px;
+  font-weight: 600;
+  color: var(--stage-soft);
+}
+
+.modes button:hover {
+  color: var(--stage-ink);
+}
+
+.modes button[aria-pressed="true"] {
+  background: var(--field);
+  color: var(--stage-ink);
+}
+
+.mode-select {
+  display: none;
+}
+
+.sentence {
+  max-width: 20em;
+  margin: 0 0 8px;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  overflow-wrap: break-word;
+}
+
+.sentence[data-size="1"] {
+  font-size: clamp(1.75rem, 3.700vw, 2.875rem);
+}
+
+.sentence[data-size="2"] {
+  max-width: 34em;
+  font-size: clamp(1.375rem, 2.500vw, 2rem);
+}
+
+.sentence[data-size="3"] {
+  max-width: 44em;
+  font-size: clamp(1.125rem, 1.800vw, 1.5rem);
+}
+
+.translate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 40px;
+  align-items: end;
+}
+
+.source {
+  grid-column: 1 / -1;
+  margin-top: 22px;
+  padding: 34px 40px 22px;
+  border-radius: 36px;
+  background: var(--card);
+  color: #fff;
+}
+
+.source .quiet {
+  color: var(--card-soft);
+}
+
+.source :focus-visible {
+  outline-color: #fff;
+}
+
+.answer p:not(.suggestion, .error) {
+  color: var(--stage-soft);
+}
+
+.answer {
+  padding-top: 26px;
+}
+
+.suggestion {
+  max-width: 26em;
+  margin-top: 8px;
+  font: 500 clamp(1.4375rem, 2.500vw, 2rem) / 1.24 var(--display);
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+}
+
+.suggestion[data-size="1"] {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+}
+
+.suggestion:is([data-size="2"], [data-size="3"]) {
+  font-size: clamp(1.0625rem, 1.500vw, 1.25rem);
+}
+
+.field {
+  display: grid;
+  gap: 10px;
+}
+
+.source .field {
+  margin: 14px 0 12px;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field textarea {
+  width: 100%;
+  min-height: 92px;
+  padding: 16px 20px;
+  border: 2px solid var(--stage-edge);
+  border-radius: 20px;
+  background: var(--field);
+  color: var(--stage-ink);
+  font-size: 1.375rem;
+  line-height: 1.4;
+  resize: vertical;
+}
+
+.field textarea:focus {
+  outline: 3px solid var(--stage-edge);
+  outline-offset: 0;
+}
+
+.field textarea::placeholder {
+  color: var(--stage-soft);
+}
+
+.error {
+  margin-top: 12px;
+  color: var(--stage-error);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.answer:has(#answer-panel:not([hidden])) + .actions {
+  align-self: center;
+}
+
+.pair h1 {
+  margin: 34px 0 10px;
+  font-size: clamp(1.75rem, 3.700vw, 2.875rem);
+}
+
+.pair-intro p {
+  color: var(--stage-soft);
+}
+
+.pair-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin: 30px 0 20px;
+}
+
+.pair-fields textarea {
+  min-height: 132px;
+}
+
+.pair .actions {
+  justify-content: space-between;
+}
+
+.pair .error + .button {
+  margin-left: auto;
+}
+
+.pair .error {
+  margin: 0;
+}
+
+.notice {
+  margin: 34px 0 10px;
+}
+
+.notice h1 {
+  font-size: clamp(2rem, 4.600vw, 3.5rem);
+}
+
+.notice p {
+  max-width: 34em;
+  margin-top: 14px;
+  color: var(--stage-soft);
+  font-size: 1.25rem;
+}
+
+.notice .button {
+  margin-top: 26px;
+}
+
+.progress {
+  margin-top: auto;
+  padding-top: 44px;
+}
+
+.progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  margin-top: 22px;
+}
+
+.progress-row .button {
+  margin-left: auto;
+}
+
+.phone-only {
+  display: none;
+}
+
+.wave {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: clamp(96px, 21vh, 190px);
+}
+
+.wave i {
+  width: 3.400%;
+  border-radius: 99px;
+  background: var(--bar-off);
+  transform-origin: center;
+  transition: background-color 420ms;
+}
+
+.wave i.kept {
+  background: var(--bar-on);
+}
+
+.wave i.current {
+  background: var(--red);
+  animation: speak 1.600s ease-in-out infinite;
+}
+
+/* A skipped sentence stays in the voice as a thin silence. */
+.wave i.skipped {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--stage-line);
+}
+
+.wave.is-loading i {
+  animation: speak 1.200s ease-in-out infinite;
+}
+
+.wave.is-loading i:nth-child(3n) {
+  animation-delay: -0.4s;
+}
+
+.wave.is-loading i:nth-child(3n + 1) {
+  animation-delay: -0.8s;
+}
+
+.progress-text strong {
+  display: block;
+  font-size: 1.25rem;
+}
+
+.progress-text span {
+  color: var(--stage-soft);
+}
+
+.is-entering {
+  animation: enter 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes speak {
+  50% {
+    transform: scaleY(0.72);
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+
+@media (max-width: 1020px) {
+  .brand span,
+  .rank-chip span {
+    display: none;
+  }
+
+  .translate {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .translate .actions {
+    margin-top: 24px;
+  }
+}

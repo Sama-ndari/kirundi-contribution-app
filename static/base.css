@@ -1,0 +1,275 @@
+/* Colours, type and shared controls. Light: pale green with green blocks. Dark: deep green. */
+
+:root {
+  --green: #00703c;
+  --red: #d90d2b;
+
+  --stage: #e4efe8;
+  --stage-ink: #10271b;
+  --stage-soft: #3c5a49;
+  --stage-line: #a9c7b6;
+  --stage-edge: #00703c;
+  --stage-error: #b00020;
+  --card: #00703c;
+  --card-soft: #d3ebde;
+  --field: #ffffff;
+  --button: #00703c;
+  --button-ink: #ffffff;
+  --button-hover: #005a30;
+  --bar-on: #00703c;
+  --bar-off: #c3d8cb;
+
+  --page: #ffffff;
+  --page-ink: #10271b;
+  --page-soft: #3c5a49;
+  --page-line: #d8e6dd;
+  --rank-waiting: #8fb39f;
+
+  --gutter: clamp(20px, 3.8vw, 48px);
+  --display: "Unbounded", "Figtree", system-ui, sans-serif;
+  --body: "Figtree", system-ui, sans-serif;
+  color-scheme: light;
+}
+
+.dark {
+  --stage: #03301c;
+  --stage-ink: #ffffff;
+  --stage-soft: #b9d8c6;
+  --stage-line: #2b6245;
+  --stage-edge: #7fb396;
+  --stage-error: #ffc9c4;
+  --card: #074b2b;
+  --card-soft: #b9d8c6;
+  --field: #0c4128;
+  --button: #ffffff;
+  --button-ink: #03301c;
+  --button-hover: #d5eadd;
+  --bar-on: #ffffff;
+  --bar-off: #17492f;
+
+  --page: #02201a;
+  --page-ink: #eef6f1;
+  --page-soft: #a8c4b4;
+  --page-line: #1e3a2e;
+  --rank-waiting: #35594a;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--page);
+  color: var(--page-ink);
+  font: 400 1.0625rem/1.45 var(--body);
+  -webkit-text-size-adjust: 100%;
+}
+
+h1,
+h2,
+p,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--stage-ink);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+h1:focus-visible {
+  outline: none;
+}
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The logo and the ranks: bar n is lit when data-bars is at least n, the red one last. */
+.voice-mark {
+  --bubble: var(--green);
+  --lit: #fff;
+  --unlit: rgb(255 255 255 / 27%);
+  --bar-1: var(--unlit);
+  --bar-2: var(--unlit);
+  --bar-3: var(--unlit);
+  --bar-4: var(--unlit);
+  --bar-5: var(--unlit);
+  width: 46px;
+  aspect-ratio: 1;
+  flex: none;
+}
+
+.dark .voice-mark.on-stage {
+  --bubble: #fff;
+  --lit: var(--green);
+  --unlit: #c3dacd;
+}
+
+.voice-mark:is([data-bars="1"], [data-bars="2"], [data-bars="3"], [data-bars="4"], [data-bars="5"]) {
+  --bar-1: var(--lit);
+}
+
+.voice-mark:is([data-bars="2"], [data-bars="3"], [data-bars="4"], [data-bars="5"]) {
+  --bar-2: var(--lit);
+}
+
+.voice-mark:is([data-bars="3"], [data-bars="4"], [data-bars="5"]) {
+  --bar-3: var(--lit);
+}
+
+.voice-mark:is([data-bars="4"], [data-bars="5"]) {
+  --bar-4: var(--lit);
+}
+
+.voice-mark[data-bars="5"] {
+  --bar-5: var(--red);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 60px;
+  padding: 0 30px;
+  border: 2px solid transparent;
+  border-radius: 99px;
+  background: var(--button);
+  color: var(--button-ink);
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 160ms, border-color 160ms, color 160ms;
+}
+
+.button.line {
+  background: none;
+  border-color: var(--stage-edge);
+  color: var(--stage-ink);
+}
+
+.quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+  text-align: left;
+}
+
+@media (hover: hover) {
+  .button:hover {
+    background: var(--button-hover);
+  }
+
+  .button.line:hover {
+    background: var(--button);
+    border-color: var(--button);
+    color: var(--button-ink);
+  }
+
+  .quiet:hover,
+  .foot a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+.dialog {
+  width: min(440px, calc(100vw - 40px));
+  padding: 0;
+  border: 0;
+  border-radius: 32px;
+  background: var(--page);
+  color: var(--page-ink);
+}
+
+.dialog::backdrop {
+  background: rgb(1 18 10 / 72%);
+}
+
+.dialog-body {
+  display: grid;
+  gap: 16px;
+  padding: 34px 32px 28px;
+}
+
+.dialog-body > p {
+  color: var(--page-soft);
+  margin-bottom: 6px;
+}
+
+.dialog h2 {
+  font-size: 1.625rem;
+}
+
+.dialog .button,
+.dialog .quiet {
+  width: 100%;
+  justify-content: center;
+}
+
+.dialog .voice-mark {
+  width: 92px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

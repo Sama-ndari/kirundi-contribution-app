@@ -1,1126 +1,311 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ijwi ry'Ikirundi AI: Contribution Hub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="pageTitle">Ijwi ry'Ikirundi AI : contribuer</title>
     <meta
       name="description"
-      content="Aidez-nous à construire l'avenir de l'IA en langue Kirundi grâce à la collaboration communautaire. Ikirundi cacu, Ijwi ryacu."
+      content="Traduisez une phrase et donnez une voix au kirundi dans l'intelligence artificielle. Ikirundi cacu, Ijwi ryacu."
     />
+    <meta name="theme-color" content="#e4efe8" />
+    <link rel="canonical" href="https://samandari.dev/kirundi-contribution-app/" />
 
     <!-- Open Graph / social share -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://samandari.dev/kirundi-contribution-app" />
-    <meta property="og:title" content="Ijwi ry'Ikirundi AI: Contribution Hub" />
+    <meta property="og:url" content="https://samandari.dev/kirundi-contribution-app/" />
+    <meta property="og:title" content="Ijwi ry'Ikirundi AI : contribuer" />
     <meta
       property="og:description"
-      content="Aidez-nous à construire l'avenir de l'IA en langue Kirundi grâce à la collaboration communautaire. Ikirundi cacu, Ijwi ryacu."
+      content="Traduisez une phrase et donnez une voix au kirundi dans l'intelligence artificielle. Ikirundi cacu, Ijwi ryacu."
     />
-    <meta
-      property="og:image"
-      content="https://samandari.dev/kirundi-contribution-app/static/og-image.png"
-    />
+    <meta property="og:image" content="https://samandari.dev/kirundi-contribution-app/static/share.webp" />
+    <meta property="og:image:type" content="image/webp" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="fr_BI" />
-
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Ijwi ry'Ikirundi AI: Contribution Hub" />
-    <meta
-      name="twitter:description"
-      content="Aidez-nous à construire l'avenir de l'IA en langue Kirundi grâce à la collaboration communautaire."
-    />
-    <meta
-      name="twitter:image"
-      content="https://samandari.dev/kirundi-contribution-app/static/og-image.png"
-    />
 
-    <link href="static/favicon.ico" rel="icon">
-    <!-- Editorial Burundi fonts -->
+    <link rel="icon" href="static/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="static/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="static/icon-180.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Unbounded:wght@500&display=swap"
       rel="stylesheet"
     />
-
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <link rel="stylesheet" href="static/tokens.css?v=8" />
-    <link rel="stylesheet" href="static/styles.css?v=8" />
-    <link rel="stylesheet" href="static/buttons.css?v=8" />
-    <link rel="stylesheet" href="static/theme.css?v=8" />
-    <link rel="stylesheet" href="static/dark-theme.css?v=8" />
-    <link rel="stylesheet" href="static/motion.css?v=8" />
-    <!-- Built by `npm run build:css` (tailwind.config.js); loaded last, like the old CDN. -->
-    <link rel="stylesheet" href="static/tailwind.css?v=8" />
+    <link rel="stylesheet" href="static/base.css?v=10" />
+    <link rel="stylesheet" href="static/stage.css?v=10" />
+    <link rel="stylesheet" href="static/about.css?v=10" />
+    <link rel="stylesheet" href="static/phone.css?v=10" />
   </head>
-  <body class="min-h-screen">
-    <!-- Header -->
-    <header class="site-header">
-      <div class="header-bar">
-        <div class="container mx-auto px-4 header-bar-inner">
-          <div class="header-toggles" role="group" aria-label="Display controls" data-i18n-aria-label="displayControls">
-            <button
-              id="dark-mode-toggle"
-              onclick="toggleDarkMode()"
-              class="header-toggle"
-              aria-label="Toggle dark mode" data-i18n-aria-label="toggleDarkMode"
-              type="button"
-            >
-              <svg id="theme-toggle-sun" class="header-toggle-icon" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/>
-              </svg>
-              <svg id="theme-toggle-moon" class="header-toggle-icon" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
-              </svg>
-            </button>
-            <span class="header-toggle-sep" aria-hidden="true">·</span>
-            <button
-              id="language-toggle"
-              onclick="toggleLanguage()"
-              class="header-toggle header-toggle-lang"
-              type="button"
-              aria-label="Switch language" data-i18n-aria-label="switchLanguage"
-            >
-              <span id="language-text">EN</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="header-hero">
-        <div class="container mx-auto px-4 header-hero-inner">
-          <p id="subtitle" class="hero-kicker font-inter" data-i18n="subtitle">Hub de Contribution</p>
-          <h1 class="font-poppins hero-title">Ijwi ry'Ikirundi AI</h1>
-          <p class="hero-motto font-poppins">Ikirundi cacu, Ijwi ryacu.</p>
-          <p id="mission-text" class="font-inter hero-mission" data-i18n="mission">
-            Aidez-nous à construire l'avenir de l'IA en langue Kirundi grâce à la collaboration communautaire.
-          </p>
-          <ul class="hero-links font-inter">
-            <li id="preserving-text" data-i18n="preserving">Préserver l'Héritage</li>
-            <li id="building-text" data-i18n="building">Construire l'Avenir</li>
-            <li id="empowering-text" data-i18n="empowering">Autonomiser la Communauté</li>
-          </ul>
-        </div>
-      </div>
-      <div class="flag-stripe" aria-hidden="true"></div>
-    </header>
-    <!-- Support / Chat Popup Button and Modal -->
-    <button
-      id="support-chat-btn"
-      class="fixed z-40 bottom-6 right-6 bg-red-600 hover:bg-green-700 text-white rounded-full shadow-lg p-3 opacity-80 flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-green-400 transition-all"
-      aria-label="Chat Support" data-i18n-aria-label="supportAria"
-    >
-      <svg
-        class="w-6 h-6 text-white"
-        fill="currentColor"
-        viewBox="0 0 20 20"
-      >
+  <body>
+    <!-- The logo: a speech bubble with a voice in it. data-bars says how many bars are lit. -->
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="bubble" viewBox="55 45 390 392">
         <path
-          fill-rule="evenodd"
-          d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l.917-3.917A6.954 6.954 0 012 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z"
-          clip-rule="evenodd"
+          fill="var(--bubble)"
+          d="M250 50a190 190 0 1 1-90 356L82 432a6 6 0 0 1-7-7l18-80A190 190 0 0 1 250 50z"
         />
-      </svg>
-      <span class="hidden md:inline font-semibold" data-i18n="supportBtn"
-        >Assistance</span
-      >
-    </button>
-    <div
-      id="support-chat-modal"
-      class="fixed z-50 bottom-24 right-6 max-w-xs w-full bg-white rounded-2xl shadow-2xl border border-green-100 p-5 flex flex-col items-center gap-4 hidden animate-fade-in"
-    >
-      <div class="flex items-center gap-2 mb-1">
-        <svg
-          class="w-6 h-6 text-green-500"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M16.72 12.06a4.25 4.25 0 01-2.66 2.66c-.43.18-.89.28-1.36.28a4.25 4.25 0 01-4.25-4.25c0-.47.1-.93.28-1.36a4.25 4.25 0 012.66-2.66c.43-.18.89-.28 1.36-.28a4.25 4.25 0 014.25 4.25c0 .47-.1.93-.28 1.36z"
-          />
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M12 19.25c-4.01 0-7.25-3.24-7.25-7.25S7.99 4.75 12 4.75s7.25 3.24 7.25 7.25-3.24 7.25-7.25 7.25z"
-          />
-        </svg>
-        <h2
-          class="font-poppins text-lg font-bold text-green-700"
-          data-i18n="needHelp"
-        >
-          Besoin d'aide?
-        </h2>
-      </div>
-      <p
-        class="font-inter text-gray-700 text-center text-sm"
-        data-i18n="supportDesc"
-      >
-        Pour toute question, suggestion ou assistance technique, contactez-nous
-        :
-      </p>
-      <div class="flex flex-col gap-2 w-full">
-        <a
-          href="https://wa.me/25777568903"
-          target="_blank"
-          class="flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg shadow transition-colors justify-center"
-        >
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-            <path
-              d="M20.52 3.48A11.93 11.93 0 0 0 12 0C5.37 0 0 5.37 0 12c0 2.11.55 4.18 1.6 6.02L0 24l6.19-1.62A11.9 11.9 0 0 0 12 24c6.63 0 12-5.37 12-12 0-3.19-1.24-6.19-3.48-8.52zM12 22c-1.84 0-3.62-.5-5.16-1.44l-.37-.22-3.68.97.98-3.59-.24-.37A9.93 9.93 0 0 1 2 12c0-5.52 4.48-10 10-10s10 4.48 10 10-4.48 10-10 10zm5.07-7.75c-.28-.14-1.65-.82-1.91-.91-.26-.1-.45-.14-.64.14-.19.28-.74.91-.91 1.09-.17.18-.34.2-.62.07-.28-.14-1.18-.44-2.25-1.4-.83-.74-1.39-1.65-1.56-1.93-.17-.28-.02-.43.13-.57.13-.13.28-.34.42-.51.14-.17.19-.29.29-.48.1-.19.05-.36-.03-.5-.08-.14-.64-1.54-.88-2.12-.23-.56-.47-.48-.64-.49-.16-.01-.36-.02-.56-.02s-.5.07-.76.35c-.26.28-1 1-.99 2.43.01 1.43 1.03 2.81 1.18 3.01.15.2 2.02 3.09 4.89 4.21.68.29 1.21.46 1.62.59.68.22 1.3.19 1.79.12.55-.08 1.65-.67 1.89-1.31.23-.64.23-1.19.16-1.31-.07-.12-.26-.19-.54-.33z"
-            />
-          </svg>
-          WhatsApp
-        </a>
-        <a
-          href="mailto:cezaremardini10@gmail.com"
-          class="flex items-center gap-2 bg-green-700 hover:bg-green-800 text-white font-semibold py-2 px-4 rounded-lg transition-colors justify-center"
-        >
-          Email
-        </a>
-      </div>
+        <rect x="131" y="196" width="30" height="85" rx="15" fill="var(--bar-1)" />
+        <rect x="183" y="157" width="30" height="162" rx="15" fill="var(--bar-2)" />
+        <rect x="288" y="157" width="30" height="162" rx="15" fill="var(--bar-3)" />
+        <rect x="339" y="196" width="30" height="85" rx="15" fill="var(--bar-4)" />
+        <rect x="234" y="126" width="30" height="224" rx="15" fill="var(--bar-5)" />
+      </symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24">
+        <path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z" />
+      </symbol>
+      <symbol id="icon-help" viewBox="0 0 24 24">
+        <path d="M12 21a9 9 0 1 0-8-5l-1 5 5-1a9 9 0 0 0 4 1z" />
+        <path d="M9.700 9.500a2.400 2.400 0 1 1 3.300 2.300c-.7.300-1 .8-1 1.500M12 16.300v.1" />
+      </symbol>
+      <symbol id="icon-flag" viewBox="0 0 24 24"><path d="M5 21V4h12l-2.500 4L17 12H5" /></symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24"><path d="M4 12.500l5.500 5.500L20 6.500" /></symbol>
+      <symbol id="icon-pen" viewBox="0 0 24 24">
+        <path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 3L8 18.500z" />
+      </symbol>
+    </svg>
+
+    <header class="top">
+      <a class="brand" href="./">
+        <svg class="voice-mark on-stage" data-bars="5" aria-hidden="true"><use href="#bubble" /></svg>
+        <span>Ijwi ry'Ikirundi AI</span>
+      </a>
+      <nav class="top-nav" aria-label="Menu principal" data-i18n-aria-label="navLabel">
+        <a href="./" aria-current="page" data-i18n="contribute">Contribuer</a>
+        <a href="https://ijwi-ry-ikirundi-ai-kirundi-translator.hf.space/" data-i18n="translate">Traduire</a>
+      </nav>
+      <a class="rank-chip" href="#rank">
+        <svg id="rank-chip-mark" class="voice-mark on-stage" data-bars="0" aria-hidden="true"><use href="#bubble" /></svg>
+        <span id="rank-chip-text">Inyuka, 0</span>
+      </a>
       <button
-        id="close-support-chat"
-        class="absolute top-2 right-2 text-gray-400 hover:text-red-500 text-xl font-bold bg-white rounded-full w-8 h-8 flex items-center justify-center focus:outline-none"
-        aria-label="Close" data-i18n-aria-label="close"
+        class="plain"
+        type="button"
+        data-action="toggle-language"
+        aria-label="Changer de langue"
+        data-i18n-aria-label="switchLanguage"
       >
-        &times;
+        <span id="language-text">EN</span>
       </button>
-    </div>
-
-    <!-- Main Container -->
-    <div class="container mx-auto px-4 py-8">
-      <!-- Main Menu -->
-      <div id="main-menu" class="fade-in">
-        <div class="max-w-5xl mx-auto">
-          <div class="menu-panel">
-            <div class="menu-intro">
-              <h2 class="font-poppins menu-title" data-i18n="chooseLevel">
-                Choisissez votre niveau
-              </h2>
-              <p class="font-inter menu-lead" data-i18n="selectType">
-                Trois façons d'enrichir le dataset Kirundi. Commencez au niveau qui vous convient.
-              </p>
-              <p class="font-inter menu-notice" data-i18n="contributionNotice">
-                Vos contributions enrichissent le dataset d'Ijwi ry'Ikirundi AI, dont la version complète est privée.
-              </p>
-            </div>
-
-            <!-- Rank -->
-            <div class="rank-card">
-              <div class="rank-card-top">
-                <div class="rank-current">
-                  <p class="rank-label" data-i18n="yourRank">Votre Rang / Iteka Ryawe</p>
-                  <div class="rank-current-row">
-                    <span class="rank-emoji" id="user-rank-icon" aria-hidden="true">🌱</span>
-                    <div>
-                      <h3 class="font-poppins rank-name" id="user-rank-title">Inyuka (Beginner)</h3>
-                      <p class="rank-count">
-                        <span id="total-contribution-count">0</span>
-                        <span data-i18n="contributions">Contributions</span>
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div class="rank-next">
-                  <p class="rank-label" data-i18n="nextRank">Prochain rang</p>
-                  <p class="rank-next-name" id="next-rank-title">Umukozi</p>
-                  <p class="rank-next-left">
-                    <span id="contributions-left">10</span>
-                    <span data-i18n="toGo">restants</span>
-                    · <span id="progress-percentage">0%</span>
-                  </p>
-                </div>
-              </div>
-
-              <div class="rank-bar-track" aria-hidden="true">
-                <div id="rank-progress-bar" class="rank-bar-fill" style="width: 0%"></div>
-              </div>
-
-              <div class="rank-milestones">
-                <div class="rank-step" data-min="0"><span class="rank-step-icon">🌱</span><span class="rank-step-n">0</span></div>
-                <div class="rank-step" data-min="10"><span class="rank-step-icon">🔨</span><span class="rank-step-n">10</span></div>
-                <div class="rank-step" data-min="50"><span class="rank-step-icon">🚀</span><span class="rank-step-n">50</span></div>
-                <div class="rank-step" data-min="100"><span class="rank-step-icon">⭐</span><span class="rank-step-n">100</span></div>
-                <div class="rank-step" data-min="500"><span class="rank-step-icon">👑</span><span class="rank-step-n">500</span></div>
-                <div class="rank-step" data-min="1000"><span class="rank-step-icon">🦁</span><span class="rank-step-n">1K</span></div>
-              </div>
-            </div>
-
-            <div class="level-cards" role="list">
-              <button type="button" onclick="initEasyMode()" class="level-card level-card--easy" role="listitem">
-                <span class="level-card-icon" aria-hidden="true">📝</span>
-                <span class="level-card-body">
-                  <span class="font-poppins level-card-title level-button-text" data-i18n="easyLevel">Niveau Facile</span>
-                  <span class="font-inter level-card-desc level-description" data-i18n="easyDesc">Traduire Kirundi → Français</span>
-                </span>
-                <span class="level-card-foot">
-                  <span class="level-card-meter" aria-hidden="true"><span></span><span></span><span></span></span>
-                  <span class="level-card-cta" aria-hidden="true">→</span>
-                </span>
-              </button>
-
-              <button type="button" onclick="initMediumMode()" class="level-card level-card--medium" role="listitem">
-                <span class="level-card-icon" aria-hidden="true">🔄</span>
-                <span class="level-card-body">
-                  <span class="font-poppins level-card-title level-button-text" data-i18n="mediumLevel">Niveau Moyen</span>
-                  <span class="font-inter level-card-desc level-description" data-i18n="mediumDesc">Traduire Français → Kirundi</span>
-                </span>
-                <span class="level-card-foot">
-                  <span class="level-card-meter" aria-hidden="true"><span></span><span></span><span></span></span>
-                  <span class="level-card-cta" aria-hidden="true">→</span>
-                </span>
-              </button>
-
-              <button type="button" onclick="initHardMode()" class="level-card level-card--hard" role="listitem">
-                <span class="level-card-icon" aria-hidden="true">✍🏾</span>
-                <span class="level-card-body">
-                  <span class="font-poppins level-card-title level-button-text" data-i18n="hardLevel">Niveau Difficile</span>
-                  <span class="font-inter level-card-desc level-description" data-i18n="hardDesc">Ajouter des paires originales</span>
-                </span>
-                <span class="level-card-foot">
-                  <span class="level-card-meter" aria-hidden="true"><span></span><span></span><span></span></span>
-                  <span class="level-card-cta" aria-hidden="true">→</span>
-                </span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Easy Level UI -->
-      <div id="easy-mode" class="hidden fade-in">
-        <div class="max-w-5xl mx-auto">
-          <div class="bg-white rounded-2xl shadow-2xl p-6 md:p-10 card-modern">
-            <!-- Header -->
-            <div
-              class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 md:mb-8 space-y-4 md:space-y-0"
-            >
-              <h2 class="text-2xl md:text-3xl font-bold text-green-700" data-i18n="easyTitle">
-                Niveau Facile: Jeu de Traduction
-              </h2>
-              <button
-                onclick="backToMainMenu()"
-                class="bg-gray-500 hover:bg-gray-600 text-white px-4 md:px-6 py-2 md:py-3 rounded-lg transition-colors btn-modern text-sm md:text-base"
-              >
-                <span data-i18n="backToMenu">← Retour au Menu</span>
-              </button>
-            </div>
-
-            <!-- Loading State -->
-            <div id="loading-easy" class="text-center py-12">
-              <div
-                class="animate-spin rounded-full h-12 w-12 border-b-2 border-green-500 mx-auto mb-4"
-              ></div>
-              <p id="fetching-live-data" class="text-xl text-gray-600" data-i18n="fetchingLiveData">
-                Récupération des données en direct depuis Hugging Face...
-              </p>
-              <p id="loading-untranslated" class="text-sm text-gray-500 mt-2" data-i18n="loadingUntranslated">
-                Chargement des phrases non traduites du jeu de données officiel
-              </p>
-            </div>
-
-            <!-- Easy Level Error State (shown when live data cannot be loaded) -->
-            <div id="easy-error" class="hidden py-10 flex justify-center">
-              <div
-                class="max-w-xl w-full bg-red-50 border border-red-200 rounded-2xl px-6 py-6 shadow-sm"
-              >
-                <div class="flex items-start gap-3">
-                  <div
-                    class="mt-1 flex h-9 w-9 items-center justify-center rounded-full bg-red-100 text-red-600"
-                  >
-                    <svg
-                      class="h-5 w-5"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a1 1 0 00.86 1.5h18.64a1 1 0 00.86-1.5L13.71 3.86a1 1 0 00-1.72 0z"
-                      />
-                    </svg>
-                  </div>
-                  <div class="flex-1">
-                    <h3
-                      id="easy-error-title" data-i18n="easyErrorTitle"
-                      class="text-lg font-semibold text-red-800 mb-1"
-                    >
-                      Erreur de chargement des données
-                    </h3>
-                    <p
-                      id="easy-error-message" data-i18n="easyLoadError"
-                      class="text-sm text-red-700 mb-4"
-                    >
-                      Nous n'avons pas pu charger les phrases kirundi en direct
-                      depuis Hugging Face. Veuillez vérifier votre connexion
-                      Internet, puis revenir au menu principal pour réessayer.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Game UI -->
-            <div id="game-ui" class="hidden">
-              <!-- Session Counter (Infinite Mode) -->
-              <div class="mb-6 text-center">
-                <p class="text-sm text-gray-600 dark:text-gray-400 mb-1" data-i18n="sessionCounter">Translations in this session:</p>
-                <span id="progress-text" class="font-bold text-green-600 dark:text-green-400 text-3xl">0</span>
-              </div>
-
-              <!-- Kirundi Phrase -->
-              <div class="mb-6">
-                <label class="block text-lg font-semibold text-gray-700 mb-2" data-i18n="kirundiPhrase"
-                  >Phrase Kirundi :</label
-                >
-                <div
-                  id="kirundi-phrase"
-                  class="kirundi-phrase p-4 text-2xl font-medium min-h-[80px] flex items-center"
-                >
-                  <!-- Phrase will be inserted here -->
-                </div>
-                <!-- Report Problem Button -->
-                <div class="mt-3 flex items-center justify-center">
-                  <button
-                    id="report-problem-btn"
-                    onclick="toggleCorrectionBox()"
-                    class="flex items-center gap-2 px-4 py-2 bg-red-50 hover:bg-red-100 border border-red-200 hover:border-red-300 rounded-lg text-red-700 hover:text-red-800 text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-opacity-50"
-                  >
-                    <svg
-                      class="w-4 h-4"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.5 0L4.314 16.5c-.77.833.192 2.5 1.732 2.5z"
-                      ></path>
-                    </svg>
-                    <span id="report-problem-text" data-i18n="reportProblem"
-                      >Signaler un problème</span
-                    >
-                  </button>
-                </div>
-                <div class="mt-1 text-center">
-                  <p class="text-xs text-gray-500">
-                    <span id="report-help-text" data-i18n="reportHelpText"
-                      >Cliquez si vous trouvez des erreurs dans la phrase
-                      kirundi</span
-                    >
-                  </p>
-                </div>
-              </div>
-
-              <!-- Correction Box (Hidden by default) -->
-              <div id="correction-container" class="mb-6 hidden">
-                <label class="block text-lg font-semibold text-gray-700 mb-2">
-                  <span id="correction-label" data-i18n="correctionLabel">Corriger la phrase kirundi:</span>
-                </label>
-                <textarea
-                  id="correction-box"
-                  class="w-full p-4 border-2 border-yellow-300 rounded-lg focus:border-yellow-500 focus:outline-none text-lg resize-none bg-yellow-50"
-                  rows="3"
-                  maxlength="500"
-                  placeholder="Corrigez les erreurs dans la phrase kirundi…"
-                  data-i18n-placeholder="correctionPlaceholder"
-                ></textarea>
-                <div
-                  class="mt-2 p-3 bg-yellow-50 border border-yellow-200 rounded-lg"
-                >
-                  <p class="text-sm text-yellow-800">
-                    <span class="font-medium"
-                      >💡 <span id="correction-help" data-i18n="correctionHelp">Aide:</span></span
-                    >
-                    <span id="correction-instructions" data-i18n="correctionInstructions"
-                      >Corrigez les fautes d'orthographe, de grammaire ou autres
-                      erreurs dans la phrase kirundi ci-dessus.</span
-                    >
-                  </p>
-                </div>
-              </div>
-
-              <!-- AI Suggestion Message -->
-              <div
-                id="ai-suggestion-msg"
-                class="mb-3 bg-gradient-to-r from-blue-50 to-indigo-50 border-l-4 border-blue-500 rounded-lg px-4 py-4 shadow-md hidden"
-              >
-                <div class="flex items-start gap-3">
-                  <!-- Icon -->
-                  <div class="flex-shrink-0 mt-1">
-                    <svg
-                      class="w-6 h-6 text-blue-500"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
-                      />
-                    </svg>
-                  </div>
-                  <!-- Content -->
-                  <div class="flex-1">
-                    <div class="text-xs font-semibold text-blue-600 uppercase tracking-wide mb-1" id="ai-suggestion-label" data-i18n="aiSuggestion">
-                      Suggestion IA
-                    </div>
-                    <div class="text-lg font-medium text-gray-800 leading-relaxed" id="ai-suggestion-text">
-                      <!-- Suggestion text will be inserted here -->
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Validation UI (Approve/Edit) -->
-              <div id="validation-ui" class="mb-6 hidden">
-                <div
-                  class="flex flex-col sm:flex-row justify-center gap-4 mb-4"
-                >
-                  <button
-                    id="approve-suggestion-btn"
-                    onclick="approveEasySuggestion()"
-                    class="btn-primary-action text-white font-bold py-4 px-8 rounded-xl text-lg md:text-xl flex items-center justify-center gap-3 btn-responsive"
-                  >
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-                    </svg>
-                    <span id="approve-btn-text" data-i18n="approveSuggestion">Approuver la Suggestion</span>
-                  </button>
-                  <button
-                    id="edit-translation-btn"
-                    onclick="startManualEdit()"
-                    class="btn-info-action text-white font-bold py-4 px-8 rounded-xl text-lg md:text-xl flex items-center justify-center gap-3 btn-responsive"
-                  >
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
-                    </svg>
-                    <span id="edit-btn-text" data-i18n="editTranslation">Modifier la Traduction</span>
-                  </button>
-                </div>
-                <div class="text-center">
-                  <button
-                    onclick="skipEasyPhrase()"
-                    class="btn-secondary-action text-white font-semibold py-3 px-6 rounded-xl text-base md:text-lg flex items-center justify-center gap-2 btn-responsive"
-                  >
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7"/>
-                    </svg>
-                    <span data-i18n="skip">Ignorer</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Manual Input Container (Hidden by default) -->
-              <div id="french-input-container" class="hidden">
-                <!-- French Translation Input -->
-                <div class="mb-6">
-                  <label
-                    for="french-input"
-                    class="block text-lg font-semibold text-gray-700 mb-2"
-                    data-i18n="frenchTranslation"
-                    >Votre Traduction Française :</label
-                  >
-                  <textarea
-                    id="french-input"
-                    class="w-full p-4 border-2 border-gray-300 rounded-lg focus:border-green-500 focus:outline-none text-lg resize-none"
-                    rows="3"
-                    maxlength="500"
-                    placeholder="Tapez votre traduction française ici…"
-                    data-i18n-placeholder="easyPlaceholder"
-                  ></textarea>
-                  <div
-                    class="mt-2 p-3 bg-blue-50 border border-blue-200 rounded-lg"
-                  >
-                    <p class="text-sm text-blue-700 skip-help-text">
-                      <span class="font-medium">💡 <span data-i18n="skipHelp">Vous ne connaissez pas la réponse ?</span></span>
-                      <span data-i18n="skipText">Pas de problème ! Cliquez sur « Ignorer » ou appuyez sur</span>
-                      <kbd class="bg-blue-100 px-2 py-1 rounded text-xs" data-i18n="escKey">Échap</kbd>
-                      <span data-i18n="skipAction">pour passer à la phrase suivante.</span>
-                    </p>
-                  </div>
-                </div>
-
-                <!-- Error Message -->
-                <div
-                  id="error-message"
-                  class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4"
-                >
-                  <span id="easy-error-text" data-message data-i18n="translationRequired"
-                    >Veuillez entrer une traduction avant de continuer.</span
-                  >
-                </div>
-
-                <!-- Action Buttons -->
-                <div class="text-center">
-                  <div
-                    class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 mb-4"
-                  >
-                    <button
-                      onclick="skipEasyPhrase()"
-                      class="btn-secondary-action text-white font-semibold py-3 px-6 rounded-xl text-base md:text-lg flex items-center justify-center gap-2 order-2 sm:order-1 btn-responsive"
-                    >
-                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7"/>
-                      </svg>
-                      <span data-i18n="skip">Ignorer</span>
-                    </button>
-                    <button
-                      id="next-button"
-                      onclick="nextEasyPhrase()"
-                      class="btn-primary-action text-white font-bold py-4 px-8 rounded-xl text-lg md:text-xl flex items-center justify-center gap-2 order-1 sm:order-2 btn-responsive"
-                    >
-                      <span data-i18n="submitTranslation">Soumettre la Traduction</span>
-                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-                      </svg>
-                    </button>
-                  </div>
-                  <div class="bg-gray-50 rounded-lg p-3 text-sm text-gray-600">
-                    💡 <strong data-i18n="shortcutsTitle">Raccourcis :</strong>
-                    <span data-i18n="shortcutsText">Ctrl+Entrée pour soumettre • Échap pour ignorer</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Save & Submit Button (Visible when count > 0) -->
-            <div id="easy-submit-container" class="mb-6 hidden">
-              <button
-                onclick="showCompletion()"
-                class="btn-primary-action w-full text-white font-bold py-4 px-6 rounded-xl text-lg flex items-center justify-center gap-2"
-              >
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
-                </svg>
-                <span>💾 <span data-i18n="saveAndSubmit">Enregistrer et Soumettre</span> (<span id="easy-count-badge">0</span>)</span>
-              </button>
-              <p class="text-xs text-gray-500 dark:text-gray-400 text-center mt-2" data-i18n="submitAnytime">Vous pouvez soumettre à tout moment, même avec 1 seule traduction!</p>
-            </div>
-            <!-- End of game-ui -->
-
-            <!-- Completion UI -->
-            <div id="completion-ui" class="hidden text-center py-12">
-              <div class="text-6xl mb-4">🎉</div>
-              <h3 class="text-2xl font-bold text-green-700 mb-4" data-i18n="congratulations">
-                Félicitations!
-              </h3>
-              <p class="text-lg text-gray-600 mb-6" data-i18n="completedBatch">
-                Vous avez terminé un lot de traductions !
-              </p>
-
-              <!-- Download Button -->
-              <div class="mb-6">
-                <button
-                  id="submit-easy-button"
-                  class="btn-primary-action text-white font-bold py-3 px-8 rounded-lg text-xl pulse-button"
-                  onclick="submitEasyTranslations()"
-                  data-i18n="submitTranslations"
-                >
-                  Soumettre les traductions
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- End of easy-mode -->
-
-      <!-- Medium Level UI -->
-      <div id="medium-mode" class="hidden fade-in">
-        <div class="max-w-5xl mx-auto">
-          <div class="bg-white rounded-2xl shadow-2xl p-6 md:p-10 card-modern">
-            <!-- Header -->
-            <div
-              class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 md:mb-8 space-y-4 md:space-y-0"
-            >
-              <h2 class="text-2xl md:text-3xl font-bold text-blue-700" data-i18n="mediumTitle">
-                Niveau Moyen: Traduire Français vers Kirundi
-              </h2>
-              <button
-                onclick="backToMainMenu()"
-                class="bg-gray-500 hover:bg-gray-600 text-white px-4 md:px-6 py-2 md:py-3 rounded-lg transition-colors btn-modern text-sm md:text-base"
-              >
-                <span data-i18n="backToMenu">← Retour au Menu</span>
-              </button>
-            </div>
-
-            <!-- Loading State -->
-            <div id="loading-medium" class="text-center py-12">
-              <div
-                class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto mb-4"
-              ></div>
-              <p id="loading-medium-data" class="text-xl text-gray-600" data-i18n="loadingMediumData">
-                Chargement des phrases françaises et vérification de la base de
-                données...
-              </p>
-              <p id="preparing-session" class="text-sm text-gray-500 mt-2" data-i18n="preparingSession">
-                Préparation de votre session de traduction
-              </p>
-            </div>
-
-            <!-- Medium Level Error State -->
-            <div id="medium-error" class="hidden py-10 flex justify-center">
-              <div
-                class="max-w-xl w-full bg-red-50 border border-red-200 rounded-2xl px-6 py-6 shadow-sm"
-              >
-                <div class="flex items-start gap-3">
-                  <div
-                    class="mt-1 flex h-9 w-9 items-center justify-center rounded-full bg-red-100 text-red-600"
-                  >
-                    <svg
-                      class="h-5 w-5"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a1 1 0 00.86 1.5h18.64a1 1 0 00.86-1.5L13.71 3.86a1 1 0 00-1.72 0z"
-                      />
-                    </svg>
-                  </div>
-                  <div class="flex-1">
-                    <h3
-                      id="medium-error-title" data-i18n="mediumErrorTitle"
-                      class="text-lg font-semibold text-red-800 mb-1"
-                    >
-                      Erreur de chargement du mode Moyen
-                    </h3>
-                    <p
-                      id="medium-error-text"
-                      data-i18n="mediumLoadError"
-                      class="text-sm text-red-700 mb-4"
-                    >
-                      Nous n'avons pas pu charger les phrases françaises pour le
-                      mode Moyen. Veuillez vérifier votre connexion Internet,
-                      puis revenir au menu principal pour réessayer.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Game UI -->
-            <div id="medium-game-ui" class="hidden">
-              <!-- Instructions -->
-              <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6">
-                <p id="medium-instructions" class="text-blue-800" data-i18n="mediumInstructions">
-                  Traduisez les phrases françaises en kirundi. Vos traductions
-                  seront vérifiées dans notre base de données pour éviter les
-                  doublons.
-                </p>
-              </div>
-
-
-              <!-- Session Counter (Infinite Mode) -->
-              <div class="mb-6 text-center">
-                <p class="text-sm text-gray-600 dark:text-gray-400 mb-1" data-i18n="sessionCounter">Translations in this session:</p>
-                <span id="medium-progress-text" class="font-bold text-blue-600 dark:text-blue-400 text-3xl">0</span>
-              </div>
-
-              <!-- French Sentence Display -->
-              <div class="mb-6">
-                <label class="block text-lg font-semibold text-gray-700 mb-3" data-i18n="frenchSentence"
-                  >Phrase Française :</label
-                >
-                <div
-                  class="bg-blue-50 border-2 border-blue-200 rounded-lg p-6 text-center"
-                >
-                  <p
-                    id="french-sentence"
-                    class="text-xl md:text-2xl font-medium text-blue-900 leading-relaxed"
-                  >
-                    <!-- French sentence will be displayed here -->
-                  </p>
-                </div>
-              </div>
-
-              <!-- Kirundi Translation Input -->
-              <div class="mb-6">
-                <label
-                  for="kirundi-translation"
-                  class="block text-lg font-semibold text-gray-700 mb-2"
-                  data-i18n="kirundiTranslation"
-                  >Votre Traduction Kirundi :</label
-                >
-                <textarea
-                  id="kirundi-translation"
-                  class="w-full p-4 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none text-lg resize-none"
-                  rows="3"
-                  maxlength="500"
-                  placeholder="Tapez votre traduction en kirundi ici…"
-                  data-i18n-placeholder="mediumPlaceholder"
-                ></textarea>
-                <div
-                  class="mt-2 p-3 bg-blue-50 border border-blue-200 rounded-lg"
-                >
-                  <p class="text-sm text-blue-700 skip-help-text">
-                    <span class="font-medium">💡 <span data-i18n="skipHelp">Vous ne connaissez pas la réponse ?</span></span>
-                    <span data-i18n="skipText">Pas de problème ! Cliquez sur « Ignorer » ou appuyez sur</span>
-                    <kbd class="bg-blue-100 px-2 py-1 rounded text-xs" data-i18n="escKey">Échap</kbd>
-                    <span data-i18n="skipAction">pour passer à la phrase suivante.</span>
-                  </p>
-                </div>
-              </div>
-
-              <!-- Error Message -->
-              <div
-                id="medium-error-message"
-                class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4"
-              >
-                <!-- Error message will be inserted here -->
-              </div>
-
-              <!-- Success Message -->
-              <div
-                id="medium-success-message"
-                class="hidden bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4"
-              >
-                <span id="medium-success-text" data-message data-i18n="translationAdded"
-                  >Traduction ajoutée avec succès!</span
-                >
-              </div>
-
-              <!-- Action Buttons -->
-              <div class="text-center">
-                <div
-                  class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 mb-4"
-                >
-                  <button
-                    onclick="skipMediumSentence()"
-                    class="btn-secondary-action text-white font-semibold py-3 px-6 rounded-xl text-base md:text-lg flex items-center justify-center gap-2 order-2 sm:order-1 btn-responsive"
-                  >
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7"/>
-                    </svg>
-                    <span data-i18n="skip">Ignorer</span>
-                  </button>
-                  <button
-                    id="medium-submit-button"
-                    onclick="submitMediumTranslation()"
-                    class="btn-primary-action text-white font-bold py-4 px-8 rounded-xl text-lg md:text-xl flex items-center justify-center gap-2 order-1 sm:order-2 btn-responsive"
-                  >
-                    <span data-i18n="submitTranslation">Soumettre la Traduction</span>
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-                    </svg>
-                  </button>
-                </div>
-                <div class="bg-gray-50 rounded-lg p-3 text-sm text-gray-600">
-                  💡 <strong data-i18n="shortcutsTitle">Raccourcis :</strong>
-                  <span data-i18n="shortcutsText">Ctrl+Entrée pour soumettre • Échap pour ignorer</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Save & Submit Button (Visible when count > 0) -->
-            <div id="medium-submit-container" class="mb-6 hidden">
-              <button
-                onclick="completeMediumMode()"
-                class="btn-primary-action w-full text-white font-bold py-4 px-6 rounded-xl text-lg flex items-center justify-center gap-2"
-              >
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
-                </svg>
-                <span>💾 <span data-i18n="saveAndSubmit">Enregistrer et Soumettre</span> (<span id="medium-count-badge">0</span>)</span>
-              </button>
-              <p class="text-xs text-gray-500 dark:text-gray-400 text-center mt-2" data-i18n="submitAnytime">Vous pouvez soumettre à tout moment, même avec 1 seule traduction!</p>
-            </div>
-
-            <!-- Completion UI -->
-            <div id="medium-completion-ui" class="hidden text-center py-12">
-              <div class="text-6xl mb-4">🎉</div>
-              <h3 class="text-2xl font-bold text-blue-700 mb-4" data-i18n="excellentWork">
-                Excellent Travail!
-              </h3>
-              <p class="text-lg text-gray-600 mb-6" data-i18n="completedFrenchBatch">
-                Vous avez terminé un lot de traductions français vers kirundi !
-              </p>
-
-              <!-- Submission Button (Note: ID is the same as the one in the game, but state is different) -->
-              <div class="mb-6">
-                <button
-                  id="submit-medium-button"
-                  class="btn-primary-action text-white font-bold py-3 px-8 rounded-lg text-xl pulse-button"
-                  onclick="submitMediumTranslations()"
-                  data-i18n="submitTranslations"
-                >
-                  Soumettre les traductions
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Hard Level UI -->
-      <div id="hard-mode" class="hidden fade-in">
-        <div class="max-w-5xl mx-auto">
-          <div class="bg-white rounded-2xl shadow-2xl p-6 md:p-10 card-modern">
-            <!-- Header -->
-            <div
-              class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 md:mb-8 space-y-4 md:space-y-0"
-            >
-              <h2 class="text-2xl md:text-3xl font-bold text-purple-700" data-i18n="hardTitle">
-                Niveau Difficile: Ajouter de Nouvelles Phrases
-              </h2>
-              <button
-                onclick="backToMainMenu()"
-                class="bg-gray-500 hover:bg-gray-600 text-white px-4 md:px-6 py-2 md:py-3 rounded-lg transition-colors btn-modern text-sm md:text-base"
-              >
-                <span data-i18n="backToMenu">← Retour au Menu</span>
-              </button>
-            </div>
-
-            <!-- Loading State -->
-            <div id="loading-hard" class="text-center py-12 hidden">
-              <div
-                class="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-500 mx-auto mb-4"
-              ></div>
-              <p class="text-xl text-gray-600" data-i18n="loadingDatabase">
-                Chargement de la base de données…
-              </p>
-            </div>
-
-            <!-- Game UI (Start of Content) -->
-            <div id="hard-game-ui">
-              <!-- Instructions -->
-              <div class="bg-purple-50 border-l-4 border-purple-500 p-4 mb-6">
-                <p id="hard-instructions" class="text-purple-800" data-i18n="hardInstructions">
-                  Créez de nouvelles paires de phrases kirundi-français.
-                  Assurez-vous que vos phrases kirundi sont significatives et
-                  contiennent au moins 4 mots.
-                </p>
-              </div>
-
-              <!-- Counter -->
-              <div class="mb-6">
-                <p
-                  id="sentence-counter"
-                  class="text-lg font-semibold text-gray-700"
-                >
-                  Vous avez ajouté 0 phrases.
-                </p>
-              </div>
-
-              <!-- Input Form -->
-              <div class="space-y-6 mb-8">
-                <!-- Kirundi Input -->
-                <div>
-                  <label
-                    for="hard-new-kirundi"
-                    class="block text-lg font-semibold text-gray-700 mb-2"
-                    data-i18n="newKirundiSentence"
-                    >Nouvelle Phrase Kirundi :</label
-                  >
-                  <textarea
-                    id="hard-new-kirundi"
-                    class="w-full p-4 border-2 border-gray-300 rounded-lg focus:border-purple-500 focus:outline-none text-lg resize-none"
-                    rows="3"
-                    maxlength="500"
-                    placeholder="Entrez une nouvelle phrase kirundi…"
-                    data-i18n-placeholder="kirundiPlaceholder"
-                  ></textarea>
-                </div>
-
-                <!-- French Input -->
-                <div>
-                  <label
-                    for="hard-new-french"
-                    class="block text-lg font-semibold text-gray-700 mb-2"
-                    data-i18n="frenchTranslationLabel"
-                    >Traduction Française :</label
-                  >
-                  <textarea
-                    id="hard-new-french"
-                    class="w-full p-4 border-2 border-gray-300 rounded-lg focus:border-purple-500 focus:outline-none text-lg resize-none"
-                    rows="3"
-                    maxlength="500"
-                    placeholder="Entrez une nouvelle phrase française…"
-                    data-i18n-placeholder="frenchPlaceholder"
-                  ></textarea>
-                </div>
-              </div>
-
-              <!-- Error Message -->
-              <div
-                id="hard-error-message"
-                class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4"
-              >
-                <!-- Error message will be inserted here -->
-              </div>
-
-              <!-- Action Buttons (Add Sentence) -->
-              <div class="flex flex-col sm:flex-row gap-4 justify-center mb-6">
-                <button
-                  onclick="addHardSentence()"
-                  class="btn-primary-action text-white font-bold py-4 px-8 rounded-xl text-lg flex items-center justify-center gap-3 btn-responsive"
-                >
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
-                  </svg>
-                  <span data-i18n="addSentence">Ajouter une Phrase</span>
-                </button>
-              </div>
-            </div>
-            <!-- End of hard-game-ui -->
-
-            <!-- Submission Area (Hidden by default, shown after adding sentences) -->
-            <div class="text-center">
-              <div
-                id="hard-success-message"
-                class="hidden bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4"
-              >
-                <span id="hard-success-text" data-message data-i18n="sentencePairAdded">Paire de phrases ajoutée avec succès!</span>
-              </div>
-
-              <!-- FINAL SUBMIT BUTTON (Should be visible only after user adds data) -->
-              <button
-                id="submit-hard-button"
-                onclick="submitHardSentences()"
-                class="btn-primary-action text-white font-bold py-3 px-8 rounded-lg text-xl pulse-button"
-                disabled
-                data-i18n="submitSentences"
-              >
-                Soumettre les phrases
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Success Overlay -->
-    <div
-      id="success-overlay"
-      class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 hidden"
-    >
-      <div
-        class="surface-card-panel rounded-2xl shadow-2xl p-8 max-w-sm w-full text-center animate-fade-in"
+      <button
+        class="plain wide-only"
+        type="button"
+        data-action="toggle-theme"
+        aria-label="Basculer le mode sombre"
+        data-i18n-aria-label="toggleDarkMode"
       >
-        <div class="flex justify-center mb-4">
-          <div class="bg-green-100 rounded-full p-4">
-            <svg
-              class="w-12 h-12 text-green-600"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M5 13l4 4L19 7"
-              />
-            </svg>
-          </div>
-        </div>
-        <h2 id="success-title" class="text-2xl font-bold text-green-700 mb-2">
-          Merci🙏🏾 pour votre contribution!
-        </h2>
-        <p id="success-message" class="text-gray-700 mb-6">
-          Vos données ont été soumises avec succès. Murakoze cane🙏🏾!
-        </p>
-        <button
-          id="success-main-menu-btn"
-          onclick="closeSuccessOverlay()"
-          data-i18n="backToMainMenu"
-          class="btn-primary-action text-white font-bold py-3 px-8 rounded-lg text-lg"
-        >
-          Retour au Menu Principal
+        <svg class="icon" aria-hidden="true"><use href="#icon-moon" /></svg>
+      </button>
+      <button
+        class="plain"
+        type="button"
+        data-action="open-support"
+        aria-label="Ouvrir l'assistance"
+        data-i18n-aria-label="supportAria"
+      >
+        <svg class="icon" aria-hidden="true"><use href="#icon-help" /></svg>
+        <span class="wide-only" data-i18n="supportBtn">Assistance</span>
+      </button>
+    </header>
+
+    <main id="stage" class="stage">
+      <div class="modes" role="group" aria-label="Type de contribution" data-i18n-aria-label="modesLabel">
+        <button type="button" data-mode="easy" aria-pressed="true">
+          <span data-i18n="modeEasy">Kirundi vers français</span>
+        </button>
+        <button type="button" data-mode="medium" aria-pressed="false">
+          <span data-i18n="modeMedium">Français vers kirundi</span>
+        </button>
+        <button type="button" data-mode="hard" aria-pressed="false">
+          <span data-i18n="modeHard">Mes propres phrases</span>
         </button>
       </div>
-    </div>
+      <select
+        id="mode-select"
+        class="mode-select"
+        aria-label="Type de contribution"
+        data-i18n-aria-label="modesLabel"
+        autocomplete="off"
+      >
+        <option value="easy" data-i18n="modeEasy">Kirundi vers français</option>
+        <option value="medium" data-i18n="modeMedium">Français vers kirundi</option>
+        <option value="hard" data-i18n="modeHard">Mes propres phrases</option>
+      </select>
 
-    <!-- Footer -->
-    <footer class="site-footer">
-      <div class="flag-stripe" aria-hidden="true"></div>
-      <div class="container mx-auto px-4 footer-inner">
-        <div class="footer-grid">
-          <div class="footer-brand-col">
-            <p class="font-poppins footer-brand-title">Ijwi ry'Ikirundi AI</p>
-            <p id="footer-description" class="font-inter footer-desc" data-i18n="footerDescription">
-              Préserver et faire progresser la langue Kirundi grâce à
-              l'intelligence artificielle et à la collaboration communautaire.
-            </p>
-          </div>
-          <div>
-            <p class="footer-col-title" data-i18n="footerColProject">Projet</p>
-            <ul class="footer-links">
-              <li><a href="https://github.com/Ijwi-ry-Ikirundi-AI" target="_blank" rel="noopener">GitHub</a></li>
-              <li><a href="https://huggingface.co/Ijwi-ry-Ikirundi-AI" target="_blank" rel="noopener">Hugging Face</a></li>
-              <li><a href="https://huggingface.co/datasets/Ijwi-ry-Ikirundi-AI/Kirundi_Open_Speech_Dataset" target="_blank" rel="noopener">Dataset</a></li>
-            </ul>
-          </div>
-          <div>
-            <p class="footer-col-title" data-i18n="footerColContribute">Contribuer</p>
-            <ul class="footer-links">
-              <li><button type="button" class="footer-link-btn" onclick="initEasyMode()" data-i18n="easyLevel">Niveau Facile</button></li>
-              <li><button type="button" class="footer-link-btn" onclick="initMediumMode()" data-i18n="mediumLevel">Niveau Moyen</button></li>
-              <li><button type="button" class="footer-link-btn" onclick="initHardMode()" data-i18n="hardLevel">Niveau Difficile</button></li>
-            </ul>
-          </div>
-          <div>
-            <p class="footer-col-title" data-i18n="footerColContact">Contact</p>
-            <ul class="footer-links">
-              <li><a href="https://wa.me/25777568903" target="_blank" rel="noopener">WhatsApp</a></li>
-              <li>
-                <a
-                  href="https://chat.whatsapp.com/HLLVvyi5aTM1hyrHIcWn1O?mode=hqrc"
-                  target="_blank"
-                  rel="noopener"
-                  data-i18n="footerWhatsappCommunity"
-                >Communauté WhatsApp</a>
-              </li>
-              <li><a href="mailto:cezaremardini10@gmail.com">Email</a></li>
-            </ul>
+      <!-- Loading, error, nothing left, batch finished -->
+      <section id="notice" class="notice" aria-live="polite">
+        <h1 id="notice-title" data-i18n="loadingTitle">Les phrases arrivent</h1>
+        <p id="notice-text" data-i18n="loadingText">Nous cherchons des phrases qui attendent une traduction.</p>
+        <button id="notice-button" class="button" type="button" data-action="load-batch" hidden></button>
+      </section>
+
+      <!-- Easy and medium: one sentence, one answer -->
+      <section id="translate-panel" class="translate" hidden>
+        <div class="source">
+          <h1 id="source-text" class="sentence" tabindex="-1"></h1>
+          <button
+            id="report-button"
+            class="quiet"
+            type="button"
+            data-action="toggle-correction"
+            aria-expanded="false"
+            aria-controls="correction-panel"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#icon-flag" /></svg>
+            <span id="report-text" data-i18n="reportProblem">Il y a une faute</span>
+          </button>
+          <div id="correction-panel" class="field" hidden>
+            <label for="correction-input" data-i18n="correctionLabel">La phrase en kirundi, corrigée</label>
+            <textarea id="correction-input" rows="2" maxlength="500" lang="rn"></textarea>
           </div>
         </div>
-        <div class="footer-bottom">
-          <p id="powered-by" class="font-inter footer-powered">
-            <span data-i18n="poweredBy">Propulsé par</span> <span class="footer-powered-em" data-i18n="poweredByTeam">l'Équipe Ijwi Ry'Ikirundi AI</span>
-          </p>
-          <p class="footer-meta">
-            <span>© <span id="current-year">2026</span></span>
-            <span class="footer-sep">·</span>
-            <span id="footer-built">Ikirundi cacu, Ijwi ryacu.</span>
-            <span class="footer-sep">·</span>
-            <span>Burundi</span>
-          </p>
+        <div class="answer">
+          <div id="suggestion-panel">
+            <p data-i18n="aiQuestion">L'IA a répondu ceci. Est-ce juste ?</p>
+            <p id="suggestion-text" class="suggestion" lang="fr"></p>
+          </div>
+          <div id="answer-panel" class="field" hidden>
+            <label id="answer-label" for="answer-input"></label>
+            <textarea id="answer-input" rows="2" maxlength="500" data-i18n-placeholder="easyPlaceholder"></textarea>
+          </div>
+          <p id="answer-error" class="error" role="alert" hidden></p>
         </div>
+        <div class="actions">
+          <button class="button line skip" type="button" data-action="skip" data-i18n="skip">Passer</button>
+          <button id="edit-button" class="button line" type="button" data-action="edit">
+            <svg class="icon" aria-hidden="true"><use href="#icon-pen" /></svg>
+            <span data-i18n="edit">Je corrige</span>
+          </button>
+          <button id="approve-button" class="button line" type="button" data-action="approve">
+            <svg class="icon" aria-hidden="true"><use href="#icon-check" /></svg>
+            <span data-i18n="approve">C'est juste</span>
+          </button>
+          <button id="keep-button" class="button line" type="button" data-action="keep" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#icon-check" /></svg>
+            <span data-i18n="keep">Garder</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Hard: the contributor's own pair -->
+      <section id="pair-panel" class="pair" hidden>
+        <div class="pair-intro">
+          <h1 data-i18n="pairTitle">Une phrase que vous dites vraiment</h1>
+          <p data-i18n="pairHelp">Écrivez-la en kirundi, avec au moins 4 mots, puis en français.</p>
+        </div>
+        <div class="pair-fields">
+          <div class="field">
+            <label for="pair-kirundi" data-i18n="pairKirundi">En kirundi</label>
+            <textarea id="pair-kirundi" rows="2" maxlength="500" lang="rn"></textarea>
+          </div>
+          <div class="field">
+            <label for="pair-french" data-i18n="pairFrench">En français</label>
+            <textarea id="pair-french" rows="2" maxlength="500" lang="fr"></textarea>
+          </div>
+        </div>
+        <div class="actions">
+          <p id="pair-error" class="error" role="alert" hidden></p>
+          <button class="button line" type="button" data-action="add-pair" data-i18n="addPair">Ajouter la phrase</button>
+        </div>
+      </section>
+
+      <section class="progress">
+        <div id="wave" class="wave is-loading" aria-hidden="true"></div>
+        <div class="progress-row">
+          <div id="progress-text" class="progress-text" aria-live="polite" hidden>
+            <strong id="progress-count"></strong>
+            <span class="wide-only" data-i18n="waveHelp">Chaque réponse ajoute une barre à la voix.</span>
+          </div>
+          <button id="send-button" class="button" type="button" data-action="send" hidden>
+            <span id="send-text" class="wide-only"></span>
+            <span class="phone-only" data-i18n="sendShort">Envoyer</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <section id="rank" class="about">
+      <div class="rank-head">
+        <h2 id="rank-title">Inyuka, votre rang</h2>
+        <p id="rank-left"></p>
       </div>
+      <div id="rank-bar" class="rank-bar" aria-hidden="true"><i></i></div>
+      <ol id="rank-steps" class="rank-steps"></ol>
+      <template id="rank-step-template">
+        <li>
+          <svg class="voice-mark" aria-hidden="true"><use href="#bubble" /></svg>
+          <span><strong class="rank-name"></strong><span class="rank-meaning"></span></span>
+        </li>
+      </template>
+    </section>
+
+    <footer class="about foot">
+      <div class="foot-row">
+        <p><strong>Ijwi ry'Ikirundi AI</strong> <span lang="rn">Ikirundi cacu, Ijwi ryacu.</span></p>
+        <nav aria-label="Liens du projet" data-i18n-aria-label="footerLabel">
+          <a href="https://github.com/Ijwi-ry-Ikirundi-AI" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://huggingface.co/Ijwi-ry-Ikirundi-AI" target="_blank" rel="noopener">Hugging Face</a>
+          <a
+            href="https://huggingface.co/datasets/Ijwi-ry-Ikirundi-AI/Kirundi_Open_Speech_Dataset"
+            target="_blank"
+            rel="noopener"
+            >Dataset</a
+          >
+          <a href="https://wa.me/25777568903" target="_blank" rel="noopener">WhatsApp</a>
+          <a
+            href="https://chat.whatsapp.com/HLLVvyi5aTM1hyrHIcWn1O?mode=hqrc"
+            target="_blank"
+            rel="noopener"
+            data-i18n="footerWhatsappCommunity"
+            >Communauté WhatsApp</a
+          >
+          <a href="mailto:cezaremardini10@gmail.com">Email</a>
+        </nav>
+      </div>
+      <button class="quiet phone-only" type="button" data-action="toggle-theme">
+        <svg class="icon" aria-hidden="true"><use href="#icon-moon" /></svg>
+        <span data-i18n="toggleDarkMode">Basculer le mode sombre</span>
+      </button>
+      <p data-i18n="contributionNotice">
+        Vos contributions enrichissent le dataset d'Ijwi ry'Ikirundi AI, dont la version complète est privée.
+      </p>
+      <p>© <span id="current-year">2026</span> <span data-i18n="madeBy">Réalisé par l'équipe Ijwi ry'Ikirundi AI, Burundi</span></p>
     </footer>
 
-    <script src="static/motion.js?v=8"></script>
-    <script src="static/js/config.js?v=8"></script>
-    <script src="static/js/logger.js?v=8"></script>
-    <script src="static/js/messages.js?v=8"></script>
-    <script src="static/js/storage.js?v=8"></script>
-    <script src="static/js/i18n.js?v=8"></script>
-    <script src="static/js/csv.js?v=8"></script>
-    <script src="static/js/dataset.js?v=8"></script>
-    <script src="static/js/api.js?v=8"></script>
-    <script src="static/js/ui.js?v=8"></script>
-    <script src="static/js/gamification.js?v=8"></script>
-    <script src="static/js/easy.js?v=8"></script>
-    <script src="static/js/medium.js?v=8"></script>
-    <script src="static/js/hard.js?v=8"></script>
-    <script src="static/js/main.js?v=8"></script>
+    <dialog id="support-dialog" class="dialog" aria-labelledby="support-title">
+      <div class="dialog-body">
+        <h2 id="support-title" data-i18n="needHelp">Besoin d'aide ?</h2>
+        <p data-i18n="supportDesc">Une question, une idée ou un problème ? Écrivez-nous.</p>
+        <a class="button" href="https://wa.me/25777568903" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="button line" href="mailto:cezaremardini10@gmail.com">Email</a>
+        <form method="dialog"><button class="quiet" data-i18n="close">Fermer</button></form>
+      </div>
+    </dialog>
+
+    <dialog id="result-dialog" class="dialog" aria-labelledby="result-title">
+      <div class="dialog-body">
+        <svg class="voice-mark" data-bars="5" aria-hidden="true"><use href="#bubble" /></svg>
+        <h2 id="result-title"></h2>
+        <p id="result-message"></p>
+        <form method="dialog"><button class="button" data-i18n="continue">Continuer</button></form>
+      </div>
+    </dialog>
+
+    <script src="static/js/config.js?v=10"></script>
+    <script src="static/js/logger.js?v=10"></script>
+    <script src="static/js/messages.js?v=10"></script>
+    <script src="static/js/storage.js?v=10"></script>
+    <script src="static/js/i18n.js?v=10"></script>
+    <script src="static/js/csv.js?v=10"></script>
+    <script src="static/js/dataset.js?v=10"></script>
+    <script src="static/js/api.js?v=10"></script>
+    <script src="static/js/sentences.js?v=10"></script>
+    <script src="static/js/session.js?v=10"></script>
+    <script src="static/js/screen.js?v=10"></script>
+    <script src="static/js/gamification.js?v=10"></script>
+    <script src="static/js/main.js?v=10"></script>
   </body>
 </html>

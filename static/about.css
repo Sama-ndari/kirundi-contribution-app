@@ -1,0 +1,117 @@
+/* The light part: rank and links. */
+
+.about {
+  padding: 36px var(--gutter) 0;
+}
+
+.rank-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 24px;
+}
+
+.rank-head h2 {
+  font-size: 1.5625rem;
+}
+
+.rank-head p,
+.rank-meaning,
+.foot {
+  color: var(--page-soft);
+}
+
+.rank-bar {
+  height: 12px;
+  margin: 22px 0 16px;
+  border-radius: 99px;
+  background: var(--page-line);
+  overflow: hidden;
+}
+
+/* --along-ranks lines up with the six columns below; phones show the way to the next rank. */
+.rank-bar i {
+  display: block;
+  width: calc(100% * var(--along-ranks, 0));
+  min-width: 12px;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--red);
+  transition: width 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rank-steps {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 18px 12px;
+  list-style: none;
+}
+
+.rank-steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.25;
+}
+
+.rank-steps .voice-mark {
+  --bubble: var(--rank-waiting);
+  width: 42px;
+}
+
+.rank-steps .is-reached .voice-mark {
+  --bubble: var(--green);
+}
+
+.rank-name,
+.rank-meaning {
+  display: block;
+}
+
+.rank-meaning {
+  font-size: 1rem;
+}
+
+.foot {
+  display: grid;
+  gap: 8px;
+  margin-top: 32px;
+  padding-top: 0;
+  padding-bottom: 36px;
+  font-size: 1rem;
+}
+
+.foot-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 40px;
+  padding-top: 20px;
+  border-top: 2px solid var(--page-line);
+}
+
+.foot-row strong {
+  margin-right: 14px;
+}
+
+.foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+}
+
+.foot a {
+  padding: 4px 0;
+  text-decoration: none;
+}
+
+@media (max-width: 1100px) {
+  .rank-steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .rank-bar i {
+    width: calc(100% * var(--to-next, 0));
+  }
+}

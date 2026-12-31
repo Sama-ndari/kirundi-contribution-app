@@ -1,62 +1,58 @@
-/* Rank card: contributions confirmed by the server on this browser → rank, next rank, progress. */
+/* Ranks: contributions confirmed by the server on this browser → rank, next rank, progress.
+   Each rank adds one bar to the voice of the logo; the last one makes it whole. */
 /* exported updateGamification */
 "use strict";
 
 const RANKS = Object.freeze([
-  { min: 0, icon: "🌱", key: "rankInyuka" },
-  { min: 10, icon: "🔨", key: "rankUmukozi" },
-  { min: 50, icon: "🚀", key: "rankUmumenyi" },
-  { min: 100, icon: "⭐", key: "rankInararibonye" },
-  { min: 500, icon: "👑", key: "rankIntwari" },
-  { min: 1000, icon: "🦁", key: "rankIntare" },
+  { min: 0, key: "rankInyuka" },
+  { min: 10, key: "rankUmukozi" },
+  { min: 50, key: "rankUmumenyi" },
+  { min: 100, key: "rankInararibonye" },
+  { min: 500, key: "rankIntwari" },
+  { min: 1000, key: "rankIntare" },
 ]);
 
-function setText(id, text) {
-  const element = document.getElementById(id);
-  if (element) element.textContent = text;
+/** "Umukozi (Travailleur)" → ["Umukozi", "Travailleur"]. */
+function splitRankName(key) {
+  const [name, meaning = ""] = t(key).split(" (");
+  return [name, meaning.replace(")", "")];
 }
 
-function showNextRank(total, current, next) {
-  const bar = document.getElementById("rank-progress-bar");
-  if (!next) {
-    setI18n(document.getElementById("next-rank-title"), "maxRank");
-    setText("contributions-left", "0");
-    setText("progress-percentage", "100%");
-    if (bar) bar.style.width = "100%";
-    return;
-  }
-  const percentage = Math.min(100, Math.max(0, ((total - current.min) / (next.min - current.min)) * 100));
-  const nextTitle = document.getElementById("next-rank-title");
-  if (nextTitle) {
-    delete nextTitle.dataset.i18n;
-    // Only the Kirundi name, to keep it short.
-    nextTitle.textContent = t(next.key).split(" (")[0];
-  }
-  setText("contributions-left", String(next.min - total));
-  setText("progress-percentage", `${Math.round(percentage)}%`);
-  if (bar) bar.style.width = `${percentage}%`;
+/** Where `total` stands: rank index, share of the way to the next rank, contributions left. */
+function rankProgress(total) {
+  const index = RANKS.reduce((found, rank, i) => (total >= rank.min ? i : found), 0);
+  const next = RANKS[index + 1];
+  if (!next) return { index, share: 1, left: 0 };
+  const start = RANKS[index].min;
+  return { index, share: (total - start) / (next.min - start), left: next.min - total };
 }
 
-function updateTimeline(total, current) {
-  document.querySelectorAll(".rank-step").forEach((step) => {
-    const min = parseInt(step.getAttribute("data-min"), 10);
-    step.classList.remove("is-active", "is-done", "is-locked");
-    if (total < min) step.classList.add("is-locked");
-    else step.classList.add(min === current.min ? "is-active" : "is-done");
-  });
+function rankStep(rank, index, current) {
+  const step = document.getElementById("rank-step-template").content.firstElementChild.cloneNode(true);
+  const [name, meaning] = splitRankName(rank.key);
+  step.classList.toggle("is-reached", index <= current);
+  if (index === current) step.setAttribute("aria-current", "step");
+  step.querySelector(".voice-mark").dataset.bars = index;
+  step.querySelector(".rank-name").textContent = name;
+  step.querySelector(".rank-meaning").textContent = `${meaning}, ${rank.min}`;
+  return step;
 }
 
-/** Redraw the rank card from the confirmed contribution counts. */
+/** Redraw the rank from the confirmed contribution counts. */
 function updateGamification() {
   const total = getSubmittedKirundi().length + getSubmittedFrench().length;
-  const count = document.getElementById("total-contribution-count");
-  if (count && window.motion && window.motion.countUp) window.motion.countUp(count, total);
-  else if (count) count.textContent = String(total);
+  const { index, share, left } = rankProgress(total);
+  const [name] = splitRankName(RANKS[index].key);
+  setI18n(document.getElementById("rank-chip-text"), "rankChip", { rank: name, count: total });
+  document.getElementById("rank-chip-mark").dataset.bars = index;
+  setI18n(document.getElementById("rank-title"), "rankTitle", { rank: name });
 
-  const index = RANKS.reduce((found, rank, i) => (total >= rank.min ? i : found), 0);
-  const current = RANKS[index];
-  setText("user-rank-icon", current.icon);
-  setI18n(document.getElementById("user-rank-title"), current.key);
-  showNextRank(total, current, RANKS[index + 1]);
-  updateTimeline(total, current);
+  const next = RANKS[index + 1];
+  const key = !next ? "rankMax" : left === 1 ? "rankLeftOne" : "rankLeftMany";
+  setI18n(document.getElementById("rank-left"), key, next && { count: left, rank: splitRankName(next.key)[0] });
+
+  const bar = document.getElementById("rank-bar");
+  bar.style.setProperty("--along-ranks", next ? (index + share) / RANKS.length : 1);
+  bar.style.setProperty("--to-next", share);
+  document.getElementById("rank-steps").replaceChildren(...RANKS.map((rank, i) => rankStep(rank, i, index)));
 }

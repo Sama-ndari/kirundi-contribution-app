@@ -1,4 +1,29 @@
-/* The light part: rank and links. */
+/* The light part: translator, rank and links. */
+
+.translator-invite {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 30px var(--gutter);
+  border-bottom: 2px solid var(--page-line);
+}
+
+.translator-invite > div {
+  flex: 1;
+}
+
+.translator-invite h2 {
+  font-size: 1.4375rem;
+}
+
+.translator-invite p {
+  margin-top: 4px;
+  color: var(--page-soft);
+}
+
+.translator-invite .voice-mark {
+  width: 58px;
+}
 
 .about {
   padding: 36px var(--gutter) 0;

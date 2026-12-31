@@ -140,4 +140,18 @@
   .rank-steps .voice-mark {
     width: 34px;
   }
+
+  .translator-invite {
+    flex-wrap: wrap;
+    gap: 14px 16px;
+    padding-block: 26px;
+  }
+
+  .translator-invite h2 {
+    font-size: 1.1875rem;
+  }
+
+  .translator-invite .button {
+    width: 100%;
+  }
 }
